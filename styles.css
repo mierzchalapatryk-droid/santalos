@@ -1,0 +1,157 @@
+html {
+    overflow-y: scroll; /* Zawsze pokazuje pionowy scrollbar, zapobiegając migotaniu */
+    height: 100%; /* Pełna wysokość dla stabilności */
+    overflow-x: hidden; /* Ukrywa poziomy scrollbar */
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20250915/pngtree-santa-claus-holding-a-gift-near-decorated-christmas-tree-with-fireplace-image_19359470.webp');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    position: relative;
+    min-height: 100vh; /* Minimalna wysokość, aby uniknąć zmian */
+    overflow-x: hidden; /* Dodatkowe ukrycie poziomego scrolla */
+}
+
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1; /* Nad tłem, pod treścią jeśli potrzeba; dostosuj jeśli śnieg ma być za treścią to -1 */
+}
+
+header {
+    background-color: rgba(139, 0, 0, 0.8);
+    padding: 20px;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #FFD700;
+}
+
+section {
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    background-color: rgba(0, 100, 0, 0.7);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    position: relative; /* Aby treść była nad śniegiem jeśli z-index 1 */
+    z-index: 2;
+}
+
+#exclusions-section {
+    max-height: 60vh; /* Maksymalna wysokość dla przewijania wewnątrz sekcji (opcjonalne) */
+    overflow-y: auto; /* Przewijanie w pionie wewnątrz sekcji */
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+    background-color: rgba(255,255,255,0.9);
+    color: #333;
+}
+
+.checkbox-group {
+    background-color: rgba(255,255,255,0.9);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.checkbox-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #FF0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #CC0000;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: rgba(255,255,255,0.8);
+    color: #333;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(139, 0, 0, 0.8);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 2; /* Nad śniegiem */
+}
+
+/* Animacja śniegu */
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+/* GIF prezentu */
+#animation-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#gift-image {
+    width: 200px;
+    height: auto;
+}
+
+#user-result {
+    font-size: 24px;
+    color: #FFD700;
+    text-align: center;
+}
+
+/* Krótka animacja fade-in dla przywitania */
+#user-greeting {
+    opacity: 0;
+    animation: fadeIn 1s forwards; /* Animacja trwa 1s i zostaje na opacity:1 */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); } /* Lekkie przesunięcie dla efektu */
+    to { opacity: 1; transform: translateY(0); }
+}

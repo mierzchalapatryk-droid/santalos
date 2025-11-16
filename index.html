@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ho Ho Ho! Świąteczne Losowanie Prezentów</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="snow-container"></div> <!-- Nowy kontener dla śniegu -->
+
+    <header>
+        <h1>Ho Ho Ho! Świąteczne Losowanie Prezentów – Niech Mikołaj Rozda Magię!</h1>
+    </header>
+
+    <section id="names-section" style="display: none;">
+        <h2>Wpisz imiona uczestników (oddzielone przecinkami):</h2>
+        <textarea id="names-input" rows="5" placeholder="np. Anna, Jan, Kasia, Michał"></textarea>
+        <button id="next-button">Dalej (do wykluczeń)</button>
+    </section>
+
+    <section id="exclusions-section" style="display: none;">
+        <h2>Wykluczenia: Dla każdego wybierz, kogo nie może wylosować</h2>
+        <div id="exclusions-form"></div>
+        <button id="draw-button">Losuj Prezenty!</button>
+    </section>
+
+    <section id="results-section" style="display: none;">
+        <h2>Prywatne linki do wysłania (wyniki ukryte):</h2>
+        <ul id="links-list"></ul>
+        <button id="reset-button">Nowe Losowanie</button>
+    </section>
+
+    <section id="user-section" style="display: none;">
+        <h2 id="user-greeting">Witaj! Kliknij, aby wylosować swój prezent:</h2> <!-- Dodany ID dla dynamicznej zmiany -->
+        <button id="user-draw-button">Losuj Prezent!</button>
+        <div id="animation-container" style="display: none;">
+            <img id="gift-image" src="https://i.pinimg.com/originals/fd/2c/1a/fd2c1a96b654e220d09525f006482477.gif" alt="Obracający się prezent">
+        </div>
+        <p id="user-result" style="display: none;"></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Świąteczna Magia. Ho Ho Ho!</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
